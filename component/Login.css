@@ -1,0 +1,131 @@
+/* --- Reset & Base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+
+  /* Background image with gradient overlay */
+  background: linear-gradient(rgba(102, 126, 234, 0.6), rgba(118, 75, 162, 0.6)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80")
+      no-repeat center center / cover;
+
+  transition: transform 5s ease, filter 0.5s ease;
+}
+
+/* Smooth hover effect */
+body:hover {
+  transform: scale(1.05);       /* slight zoom */
+  filter: brightness(1.05);     /* make it a bit brighter */
+}
+
+/* --- Glassmorphism Container --- */
+.login-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;              /* more spacing between inputs */
+  width: 95%;
+  max-width: 500px;         /* increased width */
+  padding: 3rem 2.5rem;     /* bigger padding */
+  border-radius: 24px;      /* slightly rounder corners */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 50px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 1s ease-in-out;
+}
+
+.login-container h2 {
+  text-align: center;
+  font-size: 2.4rem;  /* larger heading */
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.input-group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.input-group label {
+  color: #eee;
+  font-size: 0.9rem;
+}
+
+.input-group input {
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.02);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+.btn {
+  padding: 0.9rem;
+  border: none;
+  border-radius: 15px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: #fff;
+  transition: all 0.4s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(221, 36, 118, 0.6);
+}
+
+.extra-links {
+  text-align: center;
+  margin-top: 1rem;
+  color: #ddd;
+}
+
+.extra-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.extra-links a:hover {
+  color: #ffde59;
+}
+
+/* --- Animation --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Responsive --- */
+@media (max-width: 500px) {
+  .login-container {
+    padding: 1.5rem;
+  }
+  .login-container h2 {
+    font-size: 1.6rem; /* fixed bug */
+  }
+}
